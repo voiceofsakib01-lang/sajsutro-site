@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sajsutro | সাজসূত্র — Irev Moisturizing Sunscreen</title>
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,15 +12,14 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            50: '#fff5f7',
-                            100: '#ffe6ec',
-                            200: '#fccedd',
-                            500: '#e05275',
-                            600: '#c8375c',
-                            700: '#9b2241',
-                            gold: '#d4af37',
-                            dark: '#2d1a22'
+                        saj: {
+                            50: '#fbf7f7',
+                            100: '#f5ecee',
+                            200: '#ead6da',
+                            600: '#7a2538',
+                            700: '#5e1929',
+                            800: '#43111d',
+                            900: '#260910'
                         }
                     },
                     fontFamily: {
@@ -34,188 +32,147 @@
     <style>
         body {
             font-family: 'Hind Siliguri', sans-serif;
-            background-color: #fdfafb;
+            background-color: #fbf7f7;
         }
-        .hero-bg {
-            background: linear-gradient(135deg, #fff5f7 0%, #ffe8ee 55%, #fae1e8 100%);
+        .hero-surface {
+            background: linear-gradient(135deg, #fbf7f7 0%, #f5ecee 60%, #efe2e6 100%);
         }
     </style>
 </head>
-<body class="text-gray-800 antialiased">
+<body class="text-stone-800 antialiased">
 
-    <!-- Top Notice -->
-    <div class="bg-brand-700 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-        <i class="fa-solid fa-shield-sun text-amber-300 mr-1"></i>
-        প্রতিদিনের রোদ ও UV সুরক্ষায় <strong>Irev Moisturizing Sunscreen</strong> — বিশেষ অফারে মাত্র <strong>৳৪৯০</strong>
+    <!-- Top Strip -->
+    <div class="bg-saj-800 text-saj-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <strong>Sajsutro (সাজসূত্র)</strong> — <strong>Irev Moisturizing Sunscreen</strong> অফার মূল্য <strong>৳৪৯০</strong> (রেগুলার ৳৮৫০)
     </div>
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5">
-                <img src="logo.jpg"
-                     alt="Sajsutro সাজসূত্র Logo"
-                     class="w-11 h-11 rounded-full object-cover border border-brand-gold bg-white shadow-sm"
-                     onerror="this.style.display='none'">
-                <div>
-                    <span class="text-xl font-bold text-brand-700 block leading-none">Sajsutro</span>
-                    <span class="text-[11px] text-brand-500 font-semibold">সাজসূত্র</span>
-                </div>
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-saj-200">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <a href="#" class="flex items-baseline gap-2">
+                <span class="text-2xl font-bold tracking-tight text-saj-800">Sajsutro</span>
+                <span class="text-xs font-semibold text-saj-600">সাজসূত্র</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
-                <a href="#product-details" class="hover:text-brand-600 transition">বিস্তারিত</a>
-                <a href="#features" class="hover:text-brand-600 transition">বৈশিষ্ট্য</a>
-                <a href="#upcoming" class="hover:text-brand-600 transition">আগামী কালেকশন</a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+                <a href="#product" class="hover:text-saj-700 transition">প্রোডাক্ট</a>
+                <a href="#upcoming" class="hover:text-saj-700 transition">আগামী কালেকশন</a>
+                <a href="#order" class="hover:text-saj-700 transition">অর্ডার</a>
+                <a href="#contact" class="hover:text-saj-700 transition">যোগাযোগ</a>
             </nav>
 
-            <a href="#order-section" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow transition">
+            <a href="#order" class="bg-saj-700 hover:bg-saj-800 text-white text-sm font-bold px-5 py-2 rounded-full transition">
                 অর্ডার করুন
             </a>
         </div>
     </header>
 
     <!-- Hero & Main Product -->
-    <section id="product-details" class="hero-bg py-12 md:py-16">
+    <section id="product" class="hero-surface py-12 md:py-16 border-b border-saj-200/70">
         <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div class="space-y-5 text-center md:text-left">
-                <span class="inline-block bg-white text-brand-700 border border-rose-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
-                    Sajsutro Skin Care Collection
+                <span class="inline-block bg-white text-saj-700 border border-saj-200 text-xs font-bold px-3.5 py-1 rounded-full">
+                    Sajsutro Skin Care
                 </span>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-dark leading-tight">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-saj-900 leading-tight">
                     Irev Moisturizing Sunscreen
                 </h1>
-                <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
-                    রোদে পোড়া ও ট্যানিং থেকে ত্বককে সুরক্ষিত রাখার পাশাপাশি দেয় হালকা ও নন-গ্রিজি ময়েশ্চারাইজিং কেয়ার। প্রতিদিনের ব্যবহারের জন্য আরামদায়ক ও মানানসই।
+                <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+                    প্রতিদিনের রোদে ত্বককে সুরক্ষিত ও আরামদায়ক রাখতে হালকা ময়েশ্চারাইজিং সানস্ক্রিন।
                 </p>
 
                 <div class="flex items-center justify-center md:justify-start gap-4 pt-1">
                     <div>
-                        <span class="text-sm text-gray-400 line-through">৳ ৮৫০</span>
-                        <div class="text-3xl font-bold text-brand-700">৳ <span id="heroPrice">490</span></div>
+                        <span class="text-sm text-stone-400 line-through">৳ ৮৫০</span>
+                        <div class="text-3xl font-bold text-saj-800">৳ <span id="heroPrice">490</span></div>
                     </div>
-                    <span class="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="bg-saj-700 text-white text-xs font-bold px-3 py-1 rounded-full">
                         অফার মূল্য
                     </span>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2 justify-center md:justify-start">
-                    <a href="#order-section" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-7 py-3.5 rounded-xl shadow-md transition text-center">
-                        <i class="fa-solid fa-bag-shopping mr-2"></i> এখনই অর্ডার করুন
+                    <a href="#order" class="bg-saj-700 hover:bg-saj-800 text-white font-bold px-7 py-3.5 rounded-xl transition text-center">
+                        এখনই অর্ডার করুন
                     </a>
-                    <button type="button" onclick="quickWhatsAppOrder()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp-এ অর্ডার
-                    </button>
+                    <a href="#contact" class="bg-white hover:bg-saj-100 text-saj-800 border border-saj-200 font-bold px-6 py-3.5 rounded-xl transition text-center">
+                        যোগাযোগ করুন
+                    </a>
                 </div>
             </div>
 
             <div class="flex justify-center">
-                <div class="w-72 h-72 sm:w-96 sm:h-96 bg-white rounded-3xl p-4 shadow-xl border border-rose-100 flex items-center justify-center">
+                <div class="w-72 h-72 sm:w-96 sm:h-96 bg-white rounded-3xl p-5 border border-saj-200 flex items-center justify-center">
                     <img src="irev-sunscreen.jpg"
                          alt="Irev Moisturizing Sunscreen"
                          class="w-full h-full object-contain rounded-2xl"
-                         onerror="this.src='https://placehold.co/600x600/ffe6ec/9b2241?text=Irev+Sunscreen'">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section id="features" class="py-14 bg-white">
-        <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-bold text-center text-brand-dark mb-10">কেন Irev Moisturizing Sunscreen বেছে নেবেন?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-6 rounded-2xl bg-brand-50/60 border border-rose-100">
-                    <i class="fa-solid fa-sun text-2xl text-brand-600 mb-3"></i>
-                    <h3 class="font-bold text-lg mb-1">দৈনিক সান প্রোটেকশন</h3>
-                    <p class="text-sm text-gray-600">দিনের বেলায় বাইরে বের হওয়ার আগে ত্বকের সুরক্ষায় নির্ভরযোগ্য সঙ্গী।</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-brand-50/60 border border-rose-100">
-                    <i class="fa-solid fa-droplet text-2xl text-brand-600 mb-3"></i>
-                    <h3 class="font-bold text-lg mb-1">ময়েশ্চার ব্যালেন্স</h3>
-                    <p class="text-sm text-gray-600">ত্বককে অতিরিক্ত শুষ্ক না করে নরম ও আরামদায়ক রাখতে সাহায্য করে।</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-brand-50/60 border border-rose-100">
-                    <i class="fa-solid fa-feather text-2xl text-brand-600 mb-3"></i>
-                    <h3 class="font-bold text-lg mb-1">হালকা ফর্মুলা</h3>
-                    <p class="text-sm text-gray-600">ত্বকে সহজে মিশে যায়, ভারী বা অস্বস্তিকর অনুভূতি দেয় না।</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-brand-50/60 border border-rose-100">
-                    <i class="fa-solid fa-box-open text-2xl text-brand-600 mb-3"></i>
-                    <h3 class="font-bold text-lg mb-1">সহজ ক্যাশ অন ডেলিভারি</h3>
-                    <p class="text-sm text-gray-600">পণ্য হাতে পাওয়ার পর পেমেন্ট করার সুবিধা সারাদেশে।</p>
+                         onerror="this.src='https://placehold.co/600x600/f5ecee/5e1929?text=Irev+Sunscreen'">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Upcoming Collections -->
-    <section id="upcoming" class="py-14 bg-rose-50/50 border-t border-rose-100">
+    <section id="upcoming" class="py-14 bg-white border-b border-saj-200/70">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center mb-10">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-white px-3 py-1 rounded-full border border-rose-200">
+                <span class="text-xs font-bold text-saj-700 bg-saj-100 border border-saj-200 px-3 py-1 rounded-full">
                     Coming Soon
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark mt-3">সাজসূত্র-এর আগামী কালেকশন</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold text-saj-900 mt-3">আগামী কালেকশন</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-2xl p-6 border border-rose-100 shadow-sm">
-                    <h3 class="font-bold text-lg text-brand-dark">শাড়ি কালেকশন</h3>
-                    <p class="text-sm text-gray-600 mt-1">উৎসব ও দৈনন্দিন সাজের জন্য বাছাইকৃত শাড়ি শিগগিরই আসছে।</p>
+                <div class="p-6 rounded-2xl bg-saj-50 border border-saj-200">
+                    <h3 class="font-bold text-lg text-saj-900">শাড়ি</h3>
+                    <p class="text-sm text-stone-600 mt-1">শাড়ি কালেকশন শিগগিরই যুক্ত হচ্ছে।</p>
                 </div>
-                <div class="bg-white rounded-2xl p-6 border border-rose-100 shadow-sm">
-                    <h3 class="font-bold text-lg text-brand-dark">থ্রি-পিস কালেকশন</h3>
-                    <p class="text-sm text-gray-600 mt-1">আরামদায়ক ও রুচিশীল ডিজাইনের থ্রি-পিস খুব দ্রুত যুক্ত হবে।</p>
+                <div class="p-6 rounded-2xl bg-saj-50 border border-saj-200">
+                    <h3 class="font-bold text-lg text-saj-900">থ্রি-পিস</h3>
+                    <p class="text-sm text-stone-600 mt-1">থ্রি-পিস কালেকশন শিগগিরই যুক্ত হচ্ছে।</p>
                 </div>
-                <div class="bg-white rounded-2xl p-6 border border-rose-100 shadow-sm">
-                    <h3 class="font-bold text-lg text-brand-dark">পাঞ্জাবি কালেকশন</h3>
-                    <p class="text-sm text-gray-600 mt-1">ট্রেন্ডি ও ক্লাসিক স্টাইলের পাঞ্জাবি কালেকশন আসছে সামনে।</p>
+                <div class="p-6 rounded-2xl bg-saj-50 border border-saj-200">
+                    <h3 class="font-bold text-lg text-saj-900">পাঞ্জাবি</h3>
+                    <p class="text-sm text-stone-600 mt-1">পাঞ্জাবি কালেকশন শিগগিরই যুক্ত হচ্ছে।</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Easy Order Form -->
-    <section id="order-section" class="py-16 bg-white">
+    <section id="order" class="py-16 bg-saj-50">
         <div class="max-w-3xl mx-auto px-4">
-            <div class="bg-brand-50/70 rounded-3xl p-6 sm:p-10 border border-rose-200 shadow-sm">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-saj-200">
                 <div class="text-center mb-8">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark">সহজ অর্ডার ফর্ম</h2>
-                    <p class="text-sm text-gray-600 mt-1">নিচের তথ্যগুলো পূরণ করে কয়েক সেকেন্ডেই অর্ডার করুন</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-saj-900">অর্ডার ফর্ম</h2>
+                    <p class="text-sm text-stone-600 mt-1">নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে অর্ডার সম্পন্ন করুন</p>
                 </div>
 
                 <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-5">
                     <!-- Selected Item & Qty -->
-                    <div class="bg-white p-4 rounded-2xl border border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-center gap-3.5">
-                            <img src="irev-sunscreen.jpg"
-                                 alt="Irev Moisturizing Sunscreen"
-                                 class="w-16 h-16 rounded-xl object-contain border border-rose-100 bg-white"
-                                 onerror="this.src='https://placehold.co/120x120/ffe6ec/9b2241?text=Irev'">
-                            <div>
-                                <h3 class="font-bold text-gray-800">Irev Moisturizing Sunscreen</h3>
-                                <p class="text-xs text-gray-400 line-through">রেগুলার মূল্য: ৳ ৮৫০</p>
-                                <p class="text-sm text-brand-700 font-bold">অফার মূল্য: ৳ <span id="unitPriceText">490</span></p>
-                            </div>
+                    <div class="bg-saj-50 p-4 rounded-2xl border border-saj-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-bold text-saj-900">Irev Moisturizing Sunscreen</h3>
+                            <p class="text-xs text-stone-400 line-through">রেগুলার মূল্য: ৳ ৮৫০</p>
+                            <p class="text-sm text-saj-800 font-bold">অফার মূল্য: ৳ <span id="unitPriceText">490</span></p>
                         </div>
                         <div class="flex items-center gap-3">
-                            <button type="button" onclick="changeQty(-1)" class="w-9 h-9 rounded-lg bg-rose-100 text-brand-700 font-bold hover:bg-rose-200">-</button>
+                            <button type="button" onclick="changeQty(-1)" class="w-9 h-9 rounded-lg bg-saj-200 text-saj-900 font-bold hover:bg-saj-700 hover:text-white transition">-</button>
                             <span id="qtyText" class="font-bold text-lg min-w-[24px] text-center">1</span>
-                            <button type="button" onclick="changeQty(1)" class="w-9 h-9 rounded-lg bg-rose-100 text-brand-700 font-bold hover:bg-rose-200">+</button>
+                            <button type="button" onclick="changeQty(1)" class="w-9 h-9 rounded-lg bg-saj-200 text-saj-900 font-bold hover:bg-saj-700 hover:text-white transition">+</button>
                         </div>
                     </div>
 
                     <!-- Delivery Zone -->
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-2">ডেলিভারি এরিয়া</label>
+                        <label class="block text-sm font-bold text-stone-700 mb-2">ডেলিভারি এরিয়া</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <label class="flex items-center gap-2.5 bg-white p-3.5 rounded-xl border border-rose-200 cursor-pointer">
-                                <input type="radio" name="zone" value="inside" checked onchange="calculateTotal()" class="accent-brand-600">
+                            <label class="flex items-center gap-2.5 bg-saj-50 p-3.5 rounded-xl border border-saj-200 cursor-pointer">
+                                <input type="radio" name="zone" value="inside" checked onchange="calculateTotal()" class="accent-saj-700">
                                 <span class="text-sm font-medium">ঢাকার ভেতরে (৳ ৬০)</span>
                             </label>
-                            <label class="flex items-center gap-2.5 bg-white p-3.5 rounded-xl border border-rose-200 cursor-pointer">
-                                <input type="radio" name="zone" value="outside" onchange="calculateTotal()" class="accent-brand-600">
+                            <label class="flex items-center gap-2.5 bg-saj-50 p-3.5 rounded-xl border border-saj-200 cursor-pointer">
+                                <input type="radio" name="zone" value="outside" onchange="calculateTotal()" class="accent-saj-700">
                                 <span class="text-sm font-medium">ঢাকার বাইরে (৳ ১২০)</span>
                             </label>
                         </div>
@@ -224,78 +181,80 @@
                     <!-- Customer Info -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">আপনার নাম *</label>
-                            <input type="text" id="customerName" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-4 py-3 rounded-xl bg-white border border-rose-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            <label class="block text-sm font-bold text-stone-700 mb-1">আপনার নাম *</label>
+                            <input type="text" id="customerName" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-4 py-3 rounded-xl bg-saj-50 border border-saj-200 focus:outline-none focus:ring-2 focus:ring-saj-700 text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">মোবাইল নম্বর *</label>
-                            <input type="tel" id="customerPhone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-rose-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            <label class="block text-sm font-bold text-stone-700 mb-1">মোবাইল নম্বর *</label>
+                            <input type="tel" id="customerPhone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-saj-50 border border-saj-200 focus:outline-none focus:ring-2 focus:ring-saj-700 text-sm">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">সম্পূর্ণ ঠিকানা *</label>
-                        <textarea id="customerAddress" required rows="2" placeholder="এলাকা, থানা, জেলা ও বিস্তারিত ঠিকানা" class="w-full px-4 py-3 rounded-xl bg-white border border-rose-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"></textarea>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">সম্পূর্ণ ঠিকানা *</label>
+                        <textarea id="customerAddress" required rows="2" placeholder="এলাকা, থানা, জেলা ও বিস্তারিত ঠিকানা" class="w-full px-4 py-3 rounded-xl bg-saj-50 border border-saj-200 focus:outline-none focus:ring-2 focus:ring-saj-700 text-sm"></textarea>
                     </div>
 
                     <!-- Bill Summary -->
-                    <div class="bg-white p-4 rounded-2xl border border-rose-100 space-y-2 text-sm">
-                        <div class="flex justify-between text-gray-600">
+                    <div class="bg-saj-50 p-4 rounded-2xl border border-saj-200 space-y-2 text-sm">
+                        <div class="flex justify-between text-stone-600">
                             <span>প্রোডাক্ট মূল্য:</span>
                             <span>৳ <span id="itemsSubtotal">490</span></span>
                         </div>
-                        <div class="flex justify-between text-gray-600">
+                        <div class="flex justify-between text-stone-600">
                             <span>ডেলিভারি চার্জ:</span>
                             <span>৳ <span id="deliveryChargeText">60</span></span>
                         </div>
-                        <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-rose-100">
+                        <div class="flex justify-between text-base font-bold text-saj-900 pt-2 border-t border-saj-200">
                             <span>সর্বমোট পরিশোধযোগ্য:</span>
-                            <span class="text-brand-700">৳ <span id="grandTotalText">550</span></span>
+                            <span class="text-saj-800">৳ <span id="grandTotalText">550</span></span>
                         </div>
                     </div>
 
-                    <!-- Actions -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl shadow transition">
-                            অর্ডার কনফার্ম করুন
-                        </button>
-                        <button type="button" onclick="orderViaWhatsAppForm()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow transition flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp-এ পাঠান
-                        </button>
-                    </div>
+                    <button type="submit" class="w-full bg-saj-700 hover:bg-saj-800 text-white font-bold py-3.5 rounded-xl transition">
+                        অর্ডার কনফার্ম করুন
+                    </button>
                 </form>
             </div>
         </div>
     </section>
 
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 bg-white border-t border-saj-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="rounded-2xl bg-saj-50 border border-saj-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-saj-900">যোগাযোগ</h2>
+                    <p class="text-sm text-stone-600 mt-1">অর্ডার বা যেকোনো তথ্যের জন্য আমাদের পেজে যুক্ত থাকুন।</p>
+                </div>
+                <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-saj-200">
+                    <i class="fa-brands fa-facebook text-xl text-saj-700"></i>
+                    <span class="text-sm font-bold text-saj-900">Facebook: Sajsutro</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="bg-brand-dark text-rose-100 py-8 text-center text-xs sm:text-sm">
-        <div class="max-w-6xl mx-auto px-4 space-y-2">
+    <footer class="bg-saj-900 text-saj-100 py-8 text-center text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4 space-y-1.5">
             <p class="font-bold text-base text-white">Sajsutro (সাজসূত্র)</p>
-            <p class="text-rose-200/80">Irev Moisturizing Sunscreen • আগামীতে শাড়ি, থ্রি-পিস ও পাঞ্জাবি</p>
-            <p class="text-rose-300/70 pt-2">&copy; 2026 Sajsutro. All rights reserved.</p>
+            <p class="text-saj-200">Facebook: Sajsutro</p>
+            <p class="text-saj-200/70 pt-2">&copy; 2026 Sajsutro. All rights reserved.</p>
         </div>
     </footer>
 
     <!-- Confirmation Modal -->
     <div id="orderModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
-            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <h3 class="text-xl font-bold text-gray-800">অর্ডার রিসিভ হয়েছে!</h3>
-            <p id="modalOrderId" class="text-xs font-mono bg-gray-100 py-1.5 px-3 rounded-lg inline-block text-gray-700"></p>
-            <p class="text-sm text-gray-600">
-                ধন্যবাদ! আপনার অর্ডারটি নোট করা হয়েছে। দ্রুতই আপনার সাথে যোগাযোগ করা হবে।
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center border border-saj-200 space-y-4">
+            <h3 class="text-xl font-bold text-saj-900">অর্ডার গ্রহণ করা হয়েছে</h3>
+            <p id="modalOrderId" class="text-xs font-mono bg-saj-50 border border-saj-200 py-1.5 px-3 rounded-lg inline-block text-saj-800"></p>
+            <p class="text-sm text-stone-600">
+                ধন্যবাদ! আপনার অর্ডারটি নোট করা হয়েছে।
             </p>
-            <div class="flex flex-col sm:flex-row gap-2 pt-2">
-                <button type="button" id="modalWhatsAppBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">
-                    WhatsApp-এ সামারি পাঠান
-                </button>
-                <button type="button" onclick="closeOrderModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2.5 rounded-xl text-sm">
-                    বন্ধ করুন
-                </button>
-            </div>
+            <button type="button" onclick="closeOrderModal()" class="w-full bg-saj-700 hover:bg-saj-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                ঠিক আছে
+            </button>
         </div>
     </div>
 
@@ -304,10 +263,8 @@
         const REGULAR_PRICE = 850;
         const DISCOUNT_PRICE = 490;
         const UNIT_PRICE = DISCOUNT_PRICE;
-        const WHATSAPP_NUMBER = "8801766984712";
 
         let qty = 1;
-        let lastOrderSummary = "";
 
         function getDeliveryCharge() {
             const selected = document.querySelector('input[name="zone"]:checked');
@@ -335,34 +292,12 @@
             calculateTotal();
         }
 
-        function buildMessage(orderId, name, phone, address) {
-            const subtotal = UNIT_PRICE * qty;
-            const delivery = getDeliveryCharge();
-            const total = subtotal + delivery;
-            const zoneLabel = getZoneLabel();
-
-            return `*Sajsutro নতুন অর্ডার*\n` +
-                (orderId ? `Order ID: ${orderId}\n` : ``) +
-                `প্রোডাক্ট: ${PRODUCT_NAME}\n` +
-                `অফার মূল্য: ৳${UNIT_PRICE} (রেগুলার ৳${REGULAR_PRICE})\n` +
-                `পরিমাণ: ${qty} টি\n` +
-                `এরিয়া: ${zoneLabel}\n` +
-                `প্রোডাক্ট মূল্য: ৳${subtotal}\n` +
-                `ডেলিভারি: ৳${delivery}\n` +
-                `সর্বমোট: ৳${total}\n\n` +
-                `নাম: ${name}\n` +
-                `ফোন: ${phone}\n` +
-                `ঠিকানা: ${address}`;
-        }
-
         function submitOrder(e) {
             e.preventDefault();
             const name = document.getElementById("customerName").value.trim();
             const phone = document.getElementById("customerPhone").value.trim();
             const address = document.getElementById("customerAddress").value.trim();
             const orderId = "SJS-" + Date.now().toString().slice(-6);
-
-            lastOrderSummary = buildMessage(orderId, name, phone, address);
 
             window.latestOrderPayload = {
                 orderId,
@@ -384,10 +319,6 @@
             const modal = document.getElementById("orderModal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
-
-            document.getElementById("modalWhatsAppBtn").onclick = function () {
-                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastOrderSummary)}`, "_blank");
-            };
         }
 
         function closeOrderModal() {
@@ -399,26 +330,7 @@
             calculateTotal();
         }
 
-        function quickWhatsAppOrder() {
-            const msg = `হ্যালো সাজসূত্র, আমি ${PRODUCT_NAME} (অফার মূল্য ৳${DISCOUNT_PRICE}, রেগুলার ৳${REGULAR_PRICE}) অর্ডার করতে চাই।`;
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-        }
-
-        function orderViaWhatsAppForm() {
-            const name = document.getElementById("customerName").value.trim();
-            const phone = document.getElementById("customerPhone").value.trim();
-            const address = document.getElementById("customerAddress").value.trim();
-
-            if (!name || !phone || !address) {
-                alert("দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা লিখুন।");
-                return;
-            }
-
-            const msg = buildMessage("", name, phone, address);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-        }
-
         calculateTotal();
     </script>
 </body>
-</html>
+    </html>
