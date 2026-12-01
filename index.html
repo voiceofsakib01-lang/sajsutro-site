@@ -400,6 +400,7 @@
             border-radius: 18px;
             padding: 20px;
             border: 1px solid var(--border);
+            margin-bottom: 22px;
         }
 
         .admin-header {
@@ -457,9 +458,60 @@
             color: #fff;
         }
 
+        /* Contact Us Card */
+        .contact-card {
+            background: linear-gradient(135deg, #ffffff, #fff8fa);
+            border-radius: 18px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(124, 29, 61, 0.05);
+            margin-bottom: 18px;
+        }
+
+        .contact-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #fffdfd;
+            border: 1px solid #eed9e0;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 14.5px;
+        }
+
+        .contact-label {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .contact-value a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-value a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
         footer {
             text-align: center;
-            padding: 22px 15px;
+            padding: 18px 15px;
             font-size: 14px;
             color: var(--text-muted);
         }
@@ -639,6 +691,26 @@
                     </thead>
                     <tbody id="ordersBody"></tbody>
                 </table>
+            </div>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="contact-card" id="contact-us">
+            <h3 class="section-title">Contact Us — আমাদের সাথে যোগাযোগ</h3>
+            <p class="contact-desc">অর্ডার, সাইজ বা যেকোনো প্রয়োজনে সরাসরি আমাদের সাথে যোগাযোগ করতে পারেন।</p>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <span class="contact-label">📞 কন্টাক্ট / WhatsApp</span>
+                    <span class="contact-value"><a href="tel:01766984712">01766984712</a></span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">📘 Facebook Page</span>
+                    <span class="contact-value">Sajsutro</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">✉️ Gmail</span>
+                    <span class="contact-value"><a href="mailto:sajsutro.bd@gmail.com">sajsutro.bd@gmail.com</a></span>
+                </div>
             </div>
         </div>
     </div>
