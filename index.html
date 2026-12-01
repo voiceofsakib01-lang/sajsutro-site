@@ -21,6 +21,7 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -32,12 +33,24 @@
         /* Header */
         header {
             background: #ffffff;
-            padding: 15px 20px;
-            text-align: center;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .header-profile {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
         }
 
         .brand-logo {
@@ -57,9 +70,9 @@
         /* Hero / Product Showcase */
         .hero-card {
             background: #ffffff;
-            border-radius: 14px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 6px 24px rgba(124, 29, 61, 0.06);
             border: 1px solid var(--border);
             margin-bottom: 25px;
         }
@@ -89,7 +102,7 @@
             display: inline-block;
             background: #fdf2f5;
             color: var(--primary);
-            padding: 4px 12px;
+            padding: 4px 14px;
             border-radius: 20px;
             font-size: 13px;
             font-weight: 600;
@@ -132,28 +145,31 @@
             border-radius: 8px;
             font-size: 18px;
             font-weight: 600;
-            transition: background 0.3s;
+            transition: background 0.3s, transform 0.2s;
         }
 
         .cta-btn:hover {
             background: var(--primary-dark);
+            transform: translateY(-1px);
         }
 
-        /* Features */
-        .features {
+        /* Section Cards */
+        .section-card {
             background: #ffffff;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 22px;
             border: 1px solid var(--border);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
             margin-bottom: 25px;
         }
 
-        .features h3 {
-            font-size: 19px;
-            margin-bottom: 12px;
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 14px;
             color: var(--primary);
             border-bottom: 1px solid var(--border);
             padding-bottom: 8px;
+            font-weight: 700;
         }
 
         .feature-list {
@@ -180,14 +196,63 @@
             justify-content: center;
             border-radius: 50%;
             font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .size-note {
+            margin-top: 12px;
+            background: #fdf8f9;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Customer Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .review-card {
+            background: #fdfbf9;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: var(--text-muted);
         }
 
         /* Order Form Section */
         .order-section {
             background: #ffffff;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 25px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 6px 24px rgba(124, 29, 61, 0.08);
             border: 2px solid var(--primary);
             margin-bottom: 25px;
         }
@@ -322,7 +387,7 @@
         /* Private Admin Panel */
         .admin-box {
             background: #ffffff;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 20px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -399,6 +464,7 @@
 <body>
 
     <header>
+        <img src="profile.jpg" alt="Sajsutro" class="header-profile" onerror="this.style.display='none'">
         <a href="#" class="brand-logo">Sajsutro</a>
     </header>
 
@@ -418,14 +484,47 @@
         </div>
 
         <!-- Product Highlights -->
-        <div class="features">
-            <h3>কেন আমাদের কাশ্মীরি চুড়ি সেরা?</h3>
+        <div class="section-card">
+            <h3 class="section-title">কেন আমাদের কাশ্মীরি চুড়ি সেরা?</h3>
             <ul class="feature-list">
                 <li>১০০% প্রিমিয়াম কোয়ালিটি ও দীর্ঘস্থায়ী কালার গ্যারান্টি</li>
                 <li>হাতে পরতে অত্যন্ত আরামদায়ক ও নিখুঁত ফিনিশিং</li>
                 <li>সারা বাংলাদেশে হোম ডেলিভারি সুবিধা</li>
                 <li>পণ্য হাতে পেয়ে টাকা পরিশোধ করার সুবিধা (Cash on Delivery)</li>
             </ul>
+            <div class="size-note">
+                <strong>সাইজ গাইড:</strong> সাধারণত বেশিরভাগ হাতের জন্য <strong>২.৬</strong> সাইজ মানানসই। একটু সরু হাত হলে <strong>২.৪</strong> এবং একটু বড় হাত হলে <strong>২.৮</strong> নিতে পারেন।
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="section-card">
+            <h3 class="section-title">কাস্টমার রিভিউ</h3>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-top">
+                        <span class="reviewer-name">নুসরাত জাহান • মিরপুর, ঢাকা</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="review-text">হাতে পাওয়ার পর অনেক ভালো লেগেছে। চুড়ির কাজ আর ফিনিশিং একদম ছবির মতোই সুন্দর, হাতে পরতেও বেশ আরামদায়ক।</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-top">
+                        <span class="reviewer-name">ফারহানা আক্তার • চট্টগ্রাম</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="review-text">ঢাকার বাইরে থেকেও খুব যত্নে পার্সেল পেয়েছি। কোনো ভাঙা বা ত্রুটি ছিল না, প্রাইস অনুযায়ী কোয়ালিটি সেরা।</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-top">
+                        <span class="reviewer-name">তাসনিম তাবাসসুম • সিলেট</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="review-text">শাড়ি বা কামিজ—দুটোর সাথেই দারুণ মানায়। সামনের অনুষ্ঠানে পরার জন্য আরেকটা সেট নেওয়ার প্ল্যান আছে।</p>
+                </div>
+            </div>
         </div>
 
         <!-- Order Form -->
