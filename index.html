@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sajsutro - প্রিমিয়াম কাশ্মীরি চুড়ি</title>
+    <title>Sajsutro - প্রিমিয়াম কাশ্মীরি চুড়ি</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -189,6 +189,7 @@
             padding: 25px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             border: 2px solid var(--primary);
+            margin-bottom: 25px;
         }
 
         .order-section h2 {
@@ -297,6 +298,96 @@
             background: var(--primary-dark);
         }
 
+        .status-msg {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-success {
+            background: #e8f7ee;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Private Admin Panel */
+        .admin-box {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .pin-area {
+            margin-top: 15px;
+            display: none;
+            gap: 10px;
+        }
+
+        .pin-area input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 160px;
+        }
+
+        .orders-table-wrap {
+            margin-top: 18px;
+            overflow-x: auto;
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+        }
+
         footer {
             text-align: center;
             padding: 25px 15px;
@@ -315,13 +406,13 @@
         <!-- Product Showcase -->
         <div class="hero-card">
             <div class="product-img-wrapper">
-                <!-- নিচের src="" এর ভেতর তোমার কাশ্মীরি চুড়ির ছবির লিংক বা ফাইলের নাম বসাবে (যেমন: churi.jpg) -->
-                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="প্রিমিয়াম কাশ্মীরি চুড়ি">
+                <!-- নিচের src="" এর ভেতর তোমার কাশ্মীরি চুড়ির ছবির লিংক বা ফাইলের নাম বসাবে (যেমন: churi.jpg) -->
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="প্রিমিয়াম কাশ্মীরি চুড়ি">
             </div>
             <div class="product-info">
                 <span class="badge">এক্সক্লুসিভ কালেকশন • ক্যাশ অন ডেলিভারি</span>
-                <h1 class="product-title">অরিজিনাল কাশ্মীরি চুড়ি সেট</h1>
-                <p class="product-desc">নিখুঁত কারুকাজ ও প্রিমিয়াম ফিনিশিংয়ের আভিজাত্যপূর্ণ কাশ্মীরি চুড়ি। যেকোনো উৎসব বা বিশেষ দিনে আপনার সাজকে করে তুলবে অনন্য।</p>
+                <h1 class="product-title">অরিজিনাল কাশ্মীরি চুড়ি সেট</h1>
+                <p class="product-desc">নিখুঁত কারুকাজ ও প্রিমিয়াম ফিনিশিংয়ের আভিজাত্যপূর্ণ কাশ্মীরি চুড়ি। যেকোনো উৎসব বা বিশেষ দিনে আপনার সাজকে করে তুলবে অনন্য।</p>
                 <div class="price-tag">৳ ৭০০ <span>/ প্রতি সেট</span></div>
                 <a href="#order-form" class="cta-btn">এখনই অর্ডার করুন</a>
             </div>
@@ -329,19 +420,19 @@
 
         <!-- Product Highlights -->
         <div class="features">
-            <h3>কেন আমাদের কাশ্মীরি চুড়ি সেরা?</h3>
+            <h3>কেন আমাদের কাশ্মীরি চুড়ি সেরা?</h3>
             <ul class="feature-list">
-                <li>১০০% প্রিমিয়াম কোয়ালিটি ও দীর্ঘস্থায়ী কালার গ্যারান্টি</li>
-                <li>হাতে পরতে অত্যন্ত আরামদায়ক ও নিখুঁত ফিনিশিং</li>
+                <li>১০০% প্রিমিয়াম কোয়ালিটি ও দীর্ঘস্থায়ী কালার গ্যারান্টি</li>
+                <li>হাতে পরতে অত্যন্ত আরামদায়ক ও নিখুঁত ফিনিশিং</li>
                 <li>সারা বাংলাদেশে হোম ডেলিভারি সুবিধা</li>
-                <li>পণ্য হাতে পেয়ে টাকা পরিশোধ করার সুবিধা (Cash on Delivery)</li>
+                <li>পণ্য হাতে পেয়ে টাকা পরিশোধ করার সুবিধা (Cash on Delivery)</li>
             </ul>
         </div>
 
         <!-- Order Form -->
         <div class="order-section" id="order-form">
             <h2>অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
-            <p class="order-subtitle">কোনো অগ্রিম পেমেন্ট ছাড়াই অর্ডার কনফার্ম করুন</p>
+            <p class="order-subtitle">কোনো অগ্রিম পেমেন্ট ছাড়াই অর্ডার কনফার্ম করুন</p>
 
             <form id="checkoutForm">
                 <div class="form-group">
@@ -360,7 +451,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="bangleSize">চুড়ির সাইজ নির্বাচন করুন *</label>
+                    <label for="bangleSize">চুড়ির সাইজ নির্বাচন করুন *</label>
                     <select id="bangleSize" class="form-control" required>
                         <option value="২.৪ (2.4)">সাইজ: ২.৪ (2.4)</option>
                         <option value="২.৬ (2.6)" selected>সাইজ: ২.৬ (2.6) - স্ট্যান্ডার্ড</option>
@@ -413,8 +504,40 @@
                     </div>
                 </div>
 
-                <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
+                <button type="submit" class="submit-btn" id="submitBtn">অর্ডার কনফার্ম করুন</button>
+                <div id="statusMsg" class="status-msg"></div>
             </form>
+        </div>
+
+        <!-- Private Admin Panel -->
+        <div class="admin-box">
+            <div class="admin-header">
+                <strong>অর্ডার লিস্ট (শুধুমাত্র অ্যাডমিনের জন্য)</strong>
+                <button type="button" class="admin-btn" onclick="togglePinBox()">অর্ডার দেখুন</button>
+            </div>
+
+            <div class="pin-area" id="pinArea">
+                <input type="password" id="adminPin" placeholder="গোপন পিন লিখুন">
+                <button type="button" class="admin-btn" onclick="loadOrders()">লগইন</button>
+            </div>
+
+            <div class="orders-table-wrap" id="ordersWrap">
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>অর্ডার আইডি</th>
+                            <th>নাম</th>
+                            <th>ফোন</th>
+                            <th>ঠিকানা</th>
+                            <th>সাইজ</th>
+                            <th>পরিমাণ</th>
+                            <th>ডেলিভারি</th>
+                            <th>মোট</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
@@ -423,6 +546,7 @@
     </footer>
 
     <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0PdNaATvwDt3Cszl7Ik2XQx6ZbNkxADjl5csGNlPEB3TJdcG33u1pWujyuLlsxJ4p/exec";
         const unitPrice = 700;
 
         function calculateTotal() {
@@ -440,33 +564,89 @@
         document.getElementById('checkoutForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
-            // এখানে তোমার হোয়াটসঅ্যাপ নম্বর বসাও (880 সহ, কোনো + চিহ্ন ছাড়া)
-            const whatsappNumber = "8801766984712"; 
+            const btn = document.getElementById('submitBtn');
+            const statusMsg = document.getElementById('statusMsg');
 
-            const name = document.getElementById('customerName').value.trim();
-            const phone = document.getElementById('customerPhone').value.trim();
-            const address = document.getElementById('customerAddress').value.trim();
-            const size = document.getElementById('bangleSize').value;
-            const qty = document.getElementById('quantity').value;
-            const deliveryElement = document.querySelector('input[name="delivery"]:checked');
-            const deliveryCharge = parseInt(deliveryElement.value);
-            const deliveryArea = deliveryCharge === 80 ? "ঢাকার ভেতরে" : "ঢাকার বাইরে";
-            const totalBill = (unitPrice * parseInt(qty)) + deliveryCharge;
+            const qty = parseInt(document.getElementById('quantity').value);
+            const deliveryCharge = parseInt(document.querySelector('input[name="delivery"]:checked').value);
+            const sizeRaw = document.getElementById('bangleSize').value;
+            const cleanSize = sizeRaw.includes("2.4") ? "2.4" : sizeRaw.includes("2.8") ? "2.8" : "2.6";
 
-            const message = `*নতুন অর্ডার - Sajsutro*%0A` +
-                            `------------------------%0A` +
-                            `*প্রোডাক্ট:* কাশ্মীরি চুড়ি সেট%0A` +
-                            `*সাইজ:* ${size}%0A` +
-                            `*পরিমাণ:* ${qty} সেট%0A` +
-                            `*নাম:* ${name}%0A` +
-                            `*মোবাইল:* ${phone}%0A` +
-                            `*ঠিকানা:* ${address}%0A` +
-                            `*ডেলিভারি এলাকা:* ${deliveryArea} (৳${deliveryCharge})%0A` +
-                            `*সর্বমোট বিল:* ৳${totalBill}`;
+            const payload = {
+                name: document.getElementById('customerName').value.trim(),
+                phone: document.getElementById('customerPhone').value.trim(),
+                address: document.getElementById('customerAddress').value.trim(),
+                size: cleanSize,
+                quantityNum: qty,
+                deliveryZone: deliveryCharge === 80 ? "Inside Dhaka" : "Outside Dhaka"
+            };
 
-            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
-            window.open(whatsappURL, '_blank');
+            btn.disabled = true;
+            btn.innerText = "অর্ডার সাবমিট হচ্ছে...";
+            statusMsg.style.display = "none";
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                statusMsg.className = "status-msg status-success";
+                statusMsg.innerText = "ধন্যবাদ! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।";
+                statusMsg.style.display = "block";
+                document.getElementById('checkoutForm').reset();
+                calculateTotal();
+            })
+            .catch(() => {
+                statusMsg.className = "status-msg status-error";
+                statusMsg.innerText = "দুঃখিত, অর্ডার সাবমিট করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+                statusMsg.style.display = "block";
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerText = "অর্ডার কনফার্ম করুন";
+            });
         });
+
+        function togglePinBox() {
+            const box = document.getElementById('pinArea');
+            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function loadOrders() {
+            const pin = document.getElementById('adminPin').value.trim();
+            if (!pin) return alert("পিন দিন!");
+
+            fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status !== "ok") {
+                        alert("ভুল পিন!");
+                        return;
+                    }
+                    const tbody = document.getElementById('ordersBody');
+                    tbody.innerHTML = "";
+                    const rows = data.orders.slice(4).reverse();
+                    rows.forEach(r => {
+                        if (!r[2]) return;
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${r[0] || ''}</td>
+                            <td>${r[2] || ''}</td>
+                            <td>${r[3] || ''}</td>
+                            <td>${r[4] || ''}</td>
+                            <td>${r[5] || ''}</td>
+                            <td>${r[6] || ''}</td>
+                            <td>${r[9] || ''}</td>
+                            <td><strong>৳${r[11] || ''}</strong></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                    document.getElementById('ordersWrap').style.display = "block";
+                })
+                .catch(() => alert("অর্ডার লোড করতে সমস্যা হয়েছে।"));
+        }
     </script>
 
 </body>
