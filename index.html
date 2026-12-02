@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #142850; /* রয়্যাল ব্লু */
+            --primary: #142850; /* রয়্যাল ব্লু */
             --primary-dark: #0b1730;
             --primary-soft: #eef3fc;
             --accent: #d4af37; /* রাজকীয় সোনালী */
@@ -727,6 +727,7 @@
 
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0PdNaATvwDt3Cszl7Ik2XQx6ZbNkxADjl5csGNlPEB3TJdcG33u1pWujyuLlsxJ4p/exec";
+        const ADMIN_PIN = "4712";
         const unitPrice = 999;
 
         function calculateTotal() {
@@ -796,6 +797,7 @@
         function loadOrders() {
             const pin = document.getElementById('adminPin').value.trim();
             if (!pin) return alert("পিন দিন!");
+            if (pin !== ADMIN_PIN) return alert("ভুল পিন!");
 
             fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`)
                 .then(res => res.json())
