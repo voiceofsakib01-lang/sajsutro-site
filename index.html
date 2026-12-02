@@ -213,7 +213,7 @@
 
         .product-thumb-wrap {
             position: relative;
-            height: 230px;
+            height: 240px;
             background: var(--primary-soft);
             overflow: hidden;
             border-bottom: 1px solid rgba(212, 175, 55, 0.45);
@@ -237,6 +237,71 @@
             border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
+            z-index: 2;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(11, 23, 48, 0.85);
+            color: #ffffff;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            background: rgba(11, 23, 48, 0.85);
+            color: #ffe89e;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .slider-btn.prev { left: 8px; }
+        .slider-btn.next { right: 8px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            background: rgba(11, 23, 48, 0.65);
+            padding: 4px 8px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .slider-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
         }
 
         .product-body {
@@ -626,7 +691,7 @@
         <div class="hero-banner">
             <span class="hero-badge">প্রিমিয়াম কালেকশন • ক্যাশ অন ডেলিভারি</span>
             <h1>অরিজিনাল কাশ্মীরি চুড়ি কালেকশন</h1>
-            <p>আপনার পছন্দ ও বাজেট অনুযায়ী কাশ্মীরি চুড়ির <strong>Single Set</strong> অথবা সম্পূর্ণ <strong>Combo Set</strong> বেছে নিন এবং অগ্রিম পেমেন্ট ছাড়াই অর্ডার করুন।</p>
+            <p>Single Set স্লাইড করে আলাদা আলাদা সিঙ্গেল চুড়ি দেখুন অথবা সম্পূর্ণ <strong>Combo Set</strong> বেছে নিন—অগ্রিম পেমেন্ট ছাড়াই সহজ অর্ডার।</p>
             <a href="#catalog-section" class="cta-btn">কালেকশন দেখুন</a>
         </div>
 
@@ -829,64 +894,176 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0PdNaATvwDt3Cszl7Ik2XQx6ZbNkxADjl5csGNlPEB3TJdcG33u1pWujyuLlsxJ4p/exec";
         const ADMIN_PIN = "4712";
 
-        // এখানে Single Set ও Combo Set-এর দাম ও ছবির নাম (যেমন churi.jpg) নিজের মতো বদলে নিতে পারবে
-        const PRODUCTS = [
+        // এখানে প্রতিটি আলাদা Single Set-এর নাম, দাম ও ছবি নিজের মতো সেট করতে পারবে
+        const SINGLE_VARIANTS = [
             {
-                id: "single-set",
-                name: "কাশ্মীরি চুড়ি (Single Set)",
-                category: "Single Set",
+                id: "single-1",
+                name: "কাশ্মীরি চুড়ি — মিক্স কালার (Single Set #1)",
                 badge: "Single Set",
                 price: 550,
-                image: "churi.jpg",
-                desc: "হালকা ও এলিগ্যান্ট লুকের জন্য সিঙ্গেল সেট—যেকোনো শাড়ি বা কামিজের সাথে মানানসই।"
+                image: "1000011194.jpg",
+                desc: "রঙিন স্টোন ও গোল্ডেন কাজের আকর্ষণীয় সিঙ্গেল সেট।"
             },
             {
-                id: "combo-set",
-                name: "অরিজিনাল কাশ্মীরি চুড়ি (Combo Set)",
-                category: "Combo Set",
-                badge: "Combo Set",
-                price: 999,
-                image: "churi.jpg",
-                desc: "বিয়ে, উৎসব বা বিশেষ অনুষ্ঠানের জমকালো সাজের জন্য সম্পূর্ণ প্রিমিয়াম কম্বো সেট।"
+                id: "single-2",
+                name: "কাশ্মীরি চুড়ি — ক্রিমসন রেড (Single Set #2)",
+                badge: "Single Set",
+                price: 550,
+                image: "1000011193.jpg",
+                desc: "লাল ও সোনালী আভায় জমকালো সিঙ্গেল চুড়ির সেট।"
+            },
+            {
+                id: "single-3",
+                name: "কাশ্মীরি চুড়ি — ফেস্টিভ মাল্টি (Single Set #3)",
+                badge: "Single Set",
+                price: 550,
+                image: "1000011192.jpg",
+                desc: "উৎসবের পোশাকের সাথে সহজেই মানানসই মাল্টি-শেড সিঙ্গেল সেট।"
+            },
+            {
+                id: "single-4",
+                name: "কাশ্মীরি চুড়ি — এমারেল্ড গ্রিন (Single Set #4)",
+                badge: "Single Set",
+                price: 550,
+                image: "1000011191.jpg",
+                desc: "সবুজ ও সোনালী কাজের স্নিগ্ধ ও অভিজাত সিঙ্গেল সেট।"
+            },
+            {
+                id: "single-5",
+                name: "কাশ্মীরি চুড়ি — রয়্যাল ব্লু (Single Set #5)",
+                badge: "Single Set",
+                price: 550,
+                image: "1000011190.jpg",
+                desc: "রয়্যাল ব্লু ও গোল্ডেন ফিনিশিংয়ের প্রিমিয়াম সিঙ্গেল সেট।"
+            },
+            {
+                id: "single-6",
+                name: "কাশ্মীরি চুড়ি — ম্যাজেন্টা রোজ (Single Set #6)",
+                badge: "Single Set",
+                price: 550,
+                image: "1000011189.jpg",
+                desc: "শাড়ি বা কামিজের সাথে মানানসই রোজ-ম্যাজেন্টা সিঙ্গেল সেট।"
+            },
+            {
+                id: "single-7",
+                name: "কাশ্মীরি চুড়ি — গোল্ডেন মিক্স (Single Set #7)",
+                badge: "Single Set",
+                price: 550,
+                image: "1000011188.jpg",
+                desc: "হালকা ও আরামদায়ক সিঙ্গেল সেট, নিয়মিত ব্যবহারের উপযোগী।"
             }
         ];
 
+        const COMBO_PRODUCT = {
+            id: "combo-set",
+            name: "অরিজিনাল কাশ্মীরি চুড়ি (Combo Set)",
+            category: "Combo Set",
+            badge: "Combo Set",
+            price: 999,
+            image: "churi.jpg",
+            desc: "বিয়ে, উৎসব বা বিশেষ অনুষ্ঠানের জমকালো সাজের জন্য সম্পূর্ণ প্রিমিয়াম কম্বো সেট।"
+        };
+
+        let singleSlideIndex = 0;
         let activeCategory = "All";
+
+        function getCurrentSingle() {
+            return SINGLE_VARIANTS[singleSlideIndex] || SINGLE_VARIANTS[0];
+        }
+
+        function slideSingle(step) {
+            singleSlideIndex = (singleSlideIndex + step + SINGLE_VARIANTS.length) % SINGLE_VARIANTS.length;
+            renderProducts();
+            syncSingleOptionInForm();
+        }
+
+        function goToSingleSlide(index) {
+            singleSlideIndex = index;
+            renderProducts();
+            syncSingleOptionInForm();
+        }
 
         function renderProducts() {
             const grid = document.getElementById("productsGrid");
-            const filtered = activeCategory === "All"
-                ? PRODUCTS
-                : PRODUCTS.filter(p => p.category === activeCategory);
+            const currentSingle = getCurrentSingle();
+            let html = "";
 
-            grid.innerHTML = filtered.map(p => `
-                <div class="product-card">
-                    <div>
-                        <div class="product-thumb-wrap">
-                            <span class="product-tag">${p.badge}</span>
-                            <img src="${p.image}" alt="${p.name}" onerror="this.src='churi.jpg'">
+            if (activeCategory === "All" || activeCategory === "Single Set") {
+                const dotsHtml = SINGLE_VARIANTS.map((_, idx) =>
+                    `<button type="button" class="slider-dot ${idx === singleSlideIndex ? "active" : ""}" onclick="goToSingleSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`
+                ).join("");
+
+                html += `
+                    <div class="product-card">
+                        <div>
+                            <div class="product-thumb-wrap">
+                                <span class="product-tag">${currentSingle.badge}</span>
+                                <span class="slide-counter">${singleSlideIndex + 1} / ${SINGLE_VARIANTS.length}</span>
+                                <img src="${currentSingle.image}" alt="${currentSingle.name}" onerror="this.src='churi.jpg'">
+                                <button type="button" class="slider-btn prev" onclick="slideSingle(-1)" aria-label="আগের সিঙ্গেল">‹</button>
+                                <button type="button" class="slider-btn next" onclick="slideSingle(1)" aria-label="পরের সিঙ্গেল">›</button>
+                                <div class="slider-dots">${dotsHtml}</div>
+                            </div>
+                            <div class="product-body">
+                                <span class="product-cat">স্লাইড করে আলাদা সিঙ্গেল দেখুন</span>
+                                <div class="product-name">${currentSingle.name}</div>
+                                <p class="product-mini-desc">${currentSingle.desc}</p>
+                            </div>
                         </div>
-                        <div class="product-body">
-                            <span class="product-cat">প্রিমিয়াম কাশ্মীরি কালেকশন</span>
-                            <div class="product-name">${p.name}</div>
-                            <p class="product-mini-desc">${p.desc}</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳ ${currentSingle.price.toLocaleString("en-IN")}</span>
+                            <button type="button" class="select-product-btn" onclick="selectForOrder('${currentSingle.id}')">অর্ডার করুন</button>
                         </div>
                     </div>
-                    <div class="product-footer">
-                        <span class="product-price">৳ ${p.price.toLocaleString("en-IN")}</span>
-                        <button type="button" class="select-product-btn" onclick="selectForOrder('${p.id}')">অর্ডার করুন</button>
+                `;
+            }
+
+            if (activeCategory === "All" || activeCategory === "Combo Set") {
+                html += `
+                    <div class="product-card">
+                        <div>
+                            <div class="product-thumb-wrap">
+                                <span class="product-tag">${COMBO_PRODUCT.badge}</span>
+                                <img src="${COMBO_PRODUCT.image}" alt="${COMBO_PRODUCT.name}" onerror="this.src='churi.jpg'">
+                            </div>
+                            <div class="product-body">
+                                <span class="product-cat">সম্পূর্ণ প্রিমিয়াম কম্বো</span>
+                                <div class="product-name">${COMBO_PRODUCT.name}</div>
+                                <p class="product-mini-desc">${COMBO_PRODUCT.desc}</p>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">৳ ${COMBO_PRODUCT.price.toLocaleString("en-IN")}</span>
+                            <button type="button" class="select-product-btn" onclick="selectForOrder('${COMBO_PRODUCT.id}')">অর্ডার করুন</button>
+                        </div>
                     </div>
-                </div>
-            `).join("");
+                `;
+            }
+
+            grid.innerHTML = html;
         }
 
-        function populateProductSelect() {
+        function getAllSelectableItems() {
+            return [...SINGLE_VARIANTS, COMBO_PRODUCT];
+        }
+
+        function populateProductSelect(selectedId = "combo-set") {
             const select = document.getElementById("productSelect");
-            select.innerHTML = PRODUCTS.map(p =>
+            const items = getAllSelectableItems();
+            select.innerHTML = items.map(p =>
                 `<option value="${p.id}">${p.name} — ৳${p.price}</option>`
             ).join("");
-            select.value = "combo-set";
+            select.value = items.some(p => p.id === selectedId) ? selectedId : "combo-set";
             calculateTotal();
+        }
+
+        function syncSingleOptionInForm() {
+            const select = document.getElementById("productSelect");
+            const currentSingle = getCurrentSingle();
+            if (select.value.startsWith("single-")) {
+                select.value = currentSingle.id;
+                calculateTotal();
+            }
         }
 
         function filterProducts(category, btnEl) {
@@ -897,21 +1074,20 @@
         }
 
         function selectForOrder(productId) {
-            const select = document.getElementById("productSelect");
-            select.value = productId;
-            calculateTotal();
+            populateProductSelect(productId);
             document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
         }
 
         function calculateTotal() {
+            const items = getAllSelectableItems();
             const prodId = document.getElementById("productSelect").value;
-            const product = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
+            const product = items.find(p => p.id === prodId) || COMBO_PRODUCT;
             const qty = parseInt(document.getElementById("quantity").value, 10);
             const deliveryCharge = parseInt(document.querySelector('input[name="delivery"]:checked').value, 10);
             const subtotal = product.price * qty;
             const total = subtotal + deliveryCharge;
 
-            document.getElementById("selectedProductLabel").innerText = `${product.badge} (${qty} সেট)`;
+            document.getElementById("selectedProductLabel").innerText = `${product.name} (${qty} সেট)`;
             document.getElementById("subtotalText").innerText = "৳ " + subtotal.toLocaleString("en-IN");
             document.getElementById("deliveryText").innerText = "৳ " + deliveryCharge;
             document.getElementById("totalText").innerText = "৳ " + total.toLocaleString("en-IN");
@@ -922,8 +1098,9 @@
 
             const btn = document.getElementById("submitBtn");
             const statusMsg = document.getElementById("statusMsg");
+            const items = getAllSelectableItems();
             const prodId = document.getElementById("productSelect").value;
-            const product = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
+            const product = items.find(p => p.id === prodId) || COMBO_PRODUCT;
             const qty = parseInt(document.getElementById("quantity").value, 10);
             const deliveryCharge = parseInt(document.querySelector('input[name="delivery"]:checked').value, 10);
             const selectedSize = document.getElementById("bangleSize").value;
@@ -932,7 +1109,7 @@
                 name: document.getElementById("customerName").value.trim(),
                 phone: document.getElementById("customerPhone").value.trim(),
                 address: document.getElementById("customerAddress").value.trim(),
-                size: `${product.badge} - ${selectedSize}`,
+                size: `${product.name} - ${selectedSize}`,
                 quantityNum: qty,
                 deliveryZone: deliveryCharge === 80 ? "Inside Dhaka" : "Outside Dhaka"
             };
@@ -952,7 +1129,7 @@
                 statusMsg.innerText = "ধন্যবাদ! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।";
                 statusMsg.style.display = "block";
                 document.getElementById("checkoutForm").reset();
-                populateProductSelect();
+                populateProductSelect("combo-set");
             })
             .catch(() => {
                 statusMsg.className = "status-msg status-error";
@@ -1006,8 +1183,8 @@
         }
 
         renderProducts();
-        populateProductSelect();
+        populateProductSelect("combo-set");
     </script>
 
 </body>
-    </html>
+                        </html>
