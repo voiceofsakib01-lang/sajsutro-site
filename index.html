@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sajsutro - প্রিমিয়াম অনলাইন স্টোর</title>
+    <title>Sajsutro - প্রিমিয়াম কাশ্মীরি চুড়ি</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -90,7 +90,7 @@
         }
 
         .container {
-            max-width: 820px;
+            max-width: 780px;
             margin: 0 auto;
             padding: 20px 16px 36px;
         }
@@ -128,7 +128,7 @@
         .hero-banner p {
             font-size: 14.5px;
             color: #e8eefc;
-            max-width: 600px;
+            max-width: 580px;
             margin: 0 auto 16px;
         }
 
@@ -175,7 +175,7 @@
             background: var(--primary-soft);
             color: var(--primary);
             border: 1px solid #c5d5f2;
-            padding: 7px 14px;
+            padding: 7px 16px;
             border-radius: 999px;
             font-size: 13.5px;
             font-weight: 700;
@@ -203,7 +203,7 @@
 
         .product-card {
             background: #fdfbf6;
-            border: 1px solid #e6d8b9;
+            border: 1.5px solid #e6d8b9;
             border-radius: 15px;
             overflow: hidden;
             display: flex;
@@ -213,9 +213,10 @@
 
         .product-thumb-wrap {
             position: relative;
-            height: 200px;
+            height: 230px;
             background: var(--primary-soft);
             overflow: hidden;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
         }
 
         .product-thumb-wrap img {
@@ -229,17 +230,17 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            background: rgba(11, 23, 48, 0.9);
+            background: rgba(11, 23, 48, 0.92);
             color: #ffe89e;
             border: 1px solid var(--accent);
-            padding: 3px 10px;
+            padding: 3px 11px;
             border-radius: 999px;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 700;
         }
 
         .product-body {
-            padding: 14px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             gap: 6px;
@@ -253,18 +254,18 @@
         }
 
         .product-name {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--primary);
         }
 
         .product-mini-desc {
-            font-size: 13px;
+            font-size: 13.5px;
             color: var(--text-muted);
         }
 
         .product-footer {
-            padding: 0 14px 14px;
+            padding: 0 15px 15px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -272,7 +273,7 @@
         }
 
         .product-price {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 700;
             color: var(--primary);
         }
@@ -281,14 +282,42 @@
             background: linear-gradient(135deg, var(--primary), #1e3c78);
             color: #ffe89e;
             border: 1px solid var(--accent);
-            padding: 7px 14px;
+            padding: 8px 16px;
             border-radius: 8px;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
         }
 
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 6px 0;
+            font-size: 14.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: #ffe89e;
+            font-weight: bold;
+            background: var(--primary);
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 12.5px;
+            flex-shrink: 0;
+        }
+
         .size-note {
+            margin-top: 14px;
             background: var(--accent-soft);
             padding: 11px 14px;
             border-radius: 10px;
@@ -582,7 +611,7 @@
 <body>
 
     <div class="top-bar">
-        ✨ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি • Single ও Combo কালেকশন ✨
+        ✨ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি • কাশ্মীরি চুড়ি Single ও Combo কালেকশন ✨
     </div>
 
     <header>
@@ -595,45 +624,51 @@
 
     <div class="container">
         <div class="hero-banner">
-            <span class="hero-badge">মডার্ন ও সহজ শপিং • ক্যাশ অন ডেলিভারি</span>
-            <h1>Sajsutro প্রিমিয়াম কালেকশন</h1>
-            <p>কাশ্মীরি চুড়ির Single ও Combo সেটের পাশাপাশি Fashion, Regular Essentials, Gadgets এবং Skin Care—সবকিছু এক জায়গায় সহজেই অর্ডার করুন।</p>
-            <a href="#catalog-section" class="cta-btn">পণ্য দেখুন</a>
+            <span class="hero-badge">প্রিমিয়াম কালেকশন • ক্যাশ অন ডেলিভারি</span>
+            <h1>অরিজিনাল কাশ্মীরি চুড়ি কালেকশন</h1>
+            <p>আপনার পছন্দ ও বাজেট অনুযায়ী কাশ্মীরি চুড়ির <strong>Single Set</strong> অথবা সম্পূর্ণ <strong>Combo Set</strong> বেছে নিন এবং অগ্রিম পেমেন্ট ছাড়াই অর্ডার করুন।</p>
+            <a href="#catalog-section" class="cta-btn">কালেকশন দেখুন</a>
         </div>
 
         <div class="section-card" id="catalog-section">
-            <h2 class="section-title">আমাদের পণ্যসমূহ</h2>
+            <h2 class="section-title">কাশ্মীরি চুড়ি কালেকশন</h2>
 
             <div class="filter-bar" id="filterBar">
-                <button type="button" class="filter-btn active" onclick="filterProducts('All', this)">সব পণ্য</button>
-                <button type="button" class="filter-btn" onclick="filterProducts('Single Bangles', this)">Single চুড়ি</button>
-                <button type="button" class="filter-btn" onclick="filterProducts('Combo Bangles', this)">Combo চুড়ি</button>
-                <button type="button" class="filter-btn" onclick="filterProducts('Fashion', this)">Fashion</button>
-                <button type="button" class="filter-btn" onclick="filterProducts('Regular', this)">Regular</button>
-                <button type="button" class="filter-btn" onclick="filterProducts('Gadgets', this)">Gadgets</button>
-                <button type="button" class="filter-btn" onclick="filterProducts('Skin Care', this)">Skin Care</button>
+                <button type="button" class="filter-btn active" onclick="filterProducts('All', this)">সব কালেকশন</button>
+                <button type="button" class="filter-btn" onclick="filterProducts('Single Set', this)">Single Set</button>
+                <button type="button" class="filter-btn" onclick="filterProducts('Combo Set', this)">Combo Set</button>
             </div>
 
             <div class="products-grid" id="productsGrid"></div>
 
-            <div class="size-note" style="margin-top: 14px;">
-                <strong>চুড়ির সাইজ গাইড:</strong> বেশিরভাগ হাতের জন্য <strong>২.৬</strong> মানানসই; সরু হাতে <strong>২.৪</strong> এবং একটু বড় হাতে <strong>২.৮</strong> নিতে পারেন।
+            <div class="size-note">
+                <strong>চুড়ির সাইজ গাইড:</strong> বেশিরভাগ হাতের জন্য <strong>২.৬</strong> মানানসই; একটু সরু হাতে <strong>২.৪</strong> এবং একটু বড় হাতে <strong>২.৮</strong> নিতে পারেন।
             </div>
         </div>
 
+        <div class="section-card">
+            <h3 class="section-title">কেন আমাদের কাশ্মীরি চুড়ি সেরা?</h3>
+            <ul class="feature-list">
+                <li>১০০% প্রিমিয়াম কোয়ালিটি ও দীর্ঘস্থায়ী কালার গ্যারান্টি</li>
+                <li>হাতে পরতে অত্যন্ত আরামদায়ক ও নিখুঁত ফিনিশিং</li>
+                <li>সারা বাংলাদেশে হোম ডেলিভারি সুবিধা</li>
+                <li>পণ্য হাতে পেয়ে টাকা পরিশোধ করার সুবিধা (Cash on Delivery)</li>
+            </ul>
+        </div>
+
         <div class="order-section" id="order-form">
-            <h2>সহজ অর্ডার ফর্ম</h2>
-            <p class="order-subtitle">অগ্রিম পেমেন্ট ছাড়াই দ্রুত অর্ডার কনফার্ম করুন</p>
+            <h2>অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
+            <p class="order-subtitle">কোনো অগ্রিম পেমেন্ট ছাড়াই দ্রুত অর্ডার কনফার্ম করুন</p>
 
             <form id="checkoutForm">
                 <div class="form-group">
-                    <label for="productSelect">পণ্য নির্বাচন করুন *</label>
-                    <select id="productSelect" class="form-control" onchange="handleProductChange()"></select>
+                    <label for="productSelect">সেট নির্বাচন করুন *</label>
+                    <select id="productSelect" class="form-control" onchange="calculateTotal()"></select>
                 </div>
 
-                <div class="form-group" id="sizeGroup">
+                <div class="form-group">
                     <label for="bangleSize">চুড়ির সাইজ নির্বাচন করুন *</label>
-                    <select id="bangleSize" class="form-control">
+                    <select id="bangleSize" class="form-control" required>
                         <option value="2.4">সাইজ: ২.৪ (2.4)</option>
                         <option value="2.6" selected>সাইজ: ২.৬ (2.6) - স্ট্যান্ডার্ড</option>
                         <option value="2.8">সাইজ: ২.৮ (2.8)</option>
@@ -641,12 +676,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="quantity">পরিমাণ *</label>
+                    <label for="quantity">পরিমাণ (সেট) *</label>
                     <select id="quantity" class="form-control" onchange="calculateTotal()">
-                        <option value="1" selected>১ পিস / সেট</option>
-                        <option value="2">২ পিস / সেট</option>
-                        <option value="3">৩ পিস / সেট</option>
-                        <option value="4">৪ পিস / সেট</option>
+                        <option value="1" selected>১ সেট</option>
+                        <option value="2">২ সেট</option>
+                        <option value="3">৩ সেট</option>
+                        <option value="4">৪ সেট</option>
                     </select>
                 </div>
 
@@ -666,7 +701,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label>ডেলিভারি এলাকা *</label>
+                    <label>ডেলিভারি এলাকা নির্বাচন করুন *</label>
                     <div class="radio-group">
                         <label class="radio-option">
                             <div>
@@ -687,11 +722,11 @@
 
                 <div class="order-summary">
                     <div class="summary-row">
-                        <span>নির্বাচিত পণ্য:</span>
+                        <span>নির্বাচিত সেট:</span>
                         <span id="selectedProductLabel">-</span>
                     </div>
                     <div class="summary-row">
-                        <span>পণ্যের দাম:</span>
+                        <span>প্রোডাক্টের দাম:</span>
                         <span id="subtotalText">৳ ০</span>
                     </div>
                     <div class="summary-row">
@@ -717,14 +752,21 @@
                         <span class="reviewer-name">নুসরাত জাহান • মিরপুর, ঢাকা</span>
                         <span class="stars">★★★★★</span>
                     </div>
-                    <p class="review-text">চুড়ির কাজ আর ফিনিশিং একদম ছবির মতো সুন্দর, হাতে পরতেও বেশ আরামদায়ক।</p>
+                    <p class="review-text">হাতে পাওয়ার পর অনেক ভালো লেগেছে। চুড়ির কাজ আর ফিনিশিং একদম ছবির মতোই সুন্দর, হাতে পরতেও বেশ আরামদায়ক।</p>
                 </div>
                 <div class="review-card">
                     <div class="review-top">
                         <span class="reviewer-name">ফারহানা আক্তার • চট্টগ্রাম</span>
                         <span class="stars">★★★★★</span>
                     </div>
-                    <p class="review-text">ঢাকার বাইরে থেকেও নিরাপদে পার্সেল পেয়েছি। কোয়ালিটি বেশ ভালো।</p>
+                    <p class="review-text">ঢাকার বাইরে থেকেও খুব যত্নে পার্সেল পেয়েছি। কোনো ভাঙা বা ত্রুটি ছিল না, প্রাইস অনুযায়ী কোয়ালিটি সেরা।</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-top">
+                        <span class="reviewer-name">তাসনিম তাবাসসুম • সিলেট</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="review-text">শাড়ি বা কামিজ—দুটোর সাথেই দারুণ মানায়। সামনের অনুষ্ঠানে পরার জন্য আরেকটা সেট নেওয়ার প্ল্যান আছে।</p>
                 </div>
             </div>
         </div>
@@ -748,7 +790,7 @@
                             <th>নাম</th>
                             <th>ফোন</th>
                             <th>ঠিকানা</th>
-                            <th>সাইজ/তথ্য</th>
+                            <th>সেট ও সাইজ</th>
                             <th>পরিমাণ</th>
                             <th>ডেলিভারি</th>
                             <th>মোট</th>
@@ -761,7 +803,7 @@
 
         <div class="contact-card" id="contact-us">
             <h3 class="section-title">Contact Us — আমাদের সাথে যোগাযোগ</h3>
-            <p class="contact-desc">অর্ডার বা যেকোনো প্রয়োজনে সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
+            <p class="contact-desc">অর্ডার, সাইজ বা যেকোনো প্রয়োজনে সরাসরি আমাদের সাথে যোগাযোগ করতে পারেন।</p>
             <div class="contact-list">
                 <div class="contact-item">
                     <span class="contact-label">📞 কন্টাক্ট / WhatsApp</span>
@@ -787,67 +829,25 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0PdNaATvwDt3Cszl7Ik2XQx6ZbNkxADjl5csGNlPEB3TJdcG33u1pWujyuLlsxJ4p/exec";
         const ADMIN_PIN = "4712";
 
-        // এখানে তোমার নিজের পণ্য, দাম ও ছবির নাম (যেমন churi.jpg) সহজেই বদলে নিতে পারবে
+        // এখানে Single Set ও Combo Set-এর দাম ও ছবির নাম (যেমন churi.jpg) নিজের মতো বদলে নিতে পারবে
         const PRODUCTS = [
             {
-                id: "churi-single",
+                id: "single-set",
                 name: "কাশ্মীরি চুড়ি (Single Set)",
-                category: "Single Bangles",
-                badge: "Single",
+                category: "Single Set",
+                badge: "Single Set",
                 price: 550,
                 image: "churi.jpg",
-                hasSize: true,
-                desc: "হালকা ও দৈনন্দিন বা ছোট অনুষ্ঠানের জন্য মানানসই সিঙ্গেল সেট।"
+                desc: "হালকা ও এলিগ্যান্ট লুকের জন্য সিঙ্গেল সেট—যেকোনো শাড়ি বা কামিজের সাথে মানানসই।"
             },
             {
-                id: "churi-combo",
+                id: "combo-set",
                 name: "অরিজিনাল কাশ্মীরি চুড়ি (Combo Set)",
-                category: "Combo Bangles",
-                badge: "Combo",
+                category: "Combo Set",
+                badge: "Combo Set",
                 price: 999,
                 image: "churi.jpg",
-                hasSize: true,
-                desc: "উৎসব ও জমকালো সাজের জন্য প্রিমিয়াম কম্বো কাশ্মীরি চুড়ি সেট।"
-            },
-            {
-                id: "fashion-item",
-                name: "প্রিমিয়াম ফ্যাশন অ্যাক্সেসরিজ",
-                category: "Fashion",
-                badge: "Fashion",
-                price: 690,
-                image: "fashion.jpg",
-                hasSize: false,
-                desc: "আধুনিক ও ট্রেন্ডি ফ্যাশন আইটেম, সহজেই যেকোনো পোশাকের সাথে মানানসই।"
-            },
-            {
-                id: "regular-item",
-                name: "দৈনন্দিন ব্যবহারের এসেনশিয়াল প্যাক",
-                category: "Regular",
-                badge: "Regular",
-                price: 450,
-                image: "regular.jpg",
-                hasSize: false,
-                desc: "প্রতিদিনের প্রয়োজনীয় ব্যবহারিক পণ্য, সাশ্রয়ী ও টেকসই।"
-            },
-            {
-                id: "gadget-item",
-                name: "স্মার্ট মিনি গ্যাজেট",
-                category: "Gadgets",
-                badge: "Gadgets",
-                price: 850,
-                image: "gadget.jpg",
-                hasSize: false,
-                desc: "দৈনন্দিন কাজ সহজ করার দরকারি ও আধুনিক গ্যাজেট।"
-            },
-            {
-                id: "skincare-item",
-                name: "স্কিন কেয়ার কেয়ার কিট",
-                category: "Skin Care",
-                badge: "Skin Care",
-                price: 750,
-                image: "skincare.jpg",
-                hasSize: false,
-                desc: "ত্বকের যত্নে নিয়মিত ব্যবহারের উপযোগী স্কিন কেয়ার পণ্য।"
+                desc: "বিয়ে, উৎসব বা বিশেষ অনুষ্ঠানের জমকালো সাজের জন্য সম্পূর্ণ প্রিমিয়াম কম্বো সেট।"
             }
         ];
 
@@ -867,7 +867,7 @@
                             <img src="${p.image}" alt="${p.name}" onerror="this.src='churi.jpg'">
                         </div>
                         <div class="product-body">
-                            <span class="product-cat">${p.category}</span>
+                            <span class="product-cat">প্রিমিয়াম কাশ্মীরি কালেকশন</span>
                             <div class="product-name">${p.name}</div>
                             <p class="product-mini-desc">${p.desc}</p>
                         </div>
@@ -885,8 +885,8 @@
             select.innerHTML = PRODUCTS.map(p =>
                 `<option value="${p.id}">${p.name} — ৳${p.price}</option>`
             ).join("");
-            select.value = "churi-combo";
-            handleProductChange();
+            select.value = "combo-set";
+            calculateTotal();
         }
 
         function filterProducts(category, btnEl) {
@@ -899,16 +899,8 @@
         function selectForOrder(productId) {
             const select = document.getElementById("productSelect");
             select.value = productId;
-            handleProductChange();
-            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
-        }
-
-        function handleProductChange() {
-            const prodId = document.getElementById("productSelect").value;
-            const product = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
-            const sizeGroup = document.getElementById("sizeGroup");
-            sizeGroup.style.display = product.hasSize ? "block" : "none";
             calculateTotal();
+            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
         }
 
         function calculateTotal() {
@@ -919,7 +911,7 @@
             const subtotal = product.price * qty;
             const total = subtotal + deliveryCharge;
 
-            document.getElementById("selectedProductLabel").innerText = `${product.name} (${qty})`;
+            document.getElementById("selectedProductLabel").innerText = `${product.badge} (${qty} সেট)`;
             document.getElementById("subtotalText").innerText = "৳ " + subtotal.toLocaleString("en-IN");
             document.getElementById("deliveryText").innerText = "৳ " + deliveryCharge;
             document.getElementById("totalText").innerText = "৳ " + total.toLocaleString("en-IN");
@@ -934,13 +926,13 @@
             const product = PRODUCTS.find(p => p.id === prodId) || PRODUCTS[0];
             const qty = parseInt(document.getElementById("quantity").value, 10);
             const deliveryCharge = parseInt(document.querySelector('input[name="delivery"]:checked').value, 10);
-            const sizeInfo = product.hasSize ? document.getElementById("bangleSize").value : product.badge;
+            const selectedSize = document.getElementById("bangleSize").value;
 
             const payload = {
                 name: document.getElementById("customerName").value.trim(),
                 phone: document.getElementById("customerPhone").value.trim(),
                 address: document.getElementById("customerAddress").value.trim(),
-                size: `${product.name} (${sizeInfo})`,
+                size: `${product.badge} - ${selectedSize}`,
                 quantityNum: qty,
                 deliveryZone: deliveryCharge === 80 ? "Inside Dhaka" : "Outside Dhaka"
             };
@@ -1003,7 +995,7 @@
                             <td>${r[4] || ""}</td>
                             <td>${r[5] || ""}</td>
                             <td>${r[6] || ""}</td>
-                        her    <td>${r[9] || ""}</td>
+                            <td>${r[9] || ""}</td>
                             <td><strong>৳${r[11] || ""}</strong></td>
                         `;
                         tbody.appendChild(tr);
