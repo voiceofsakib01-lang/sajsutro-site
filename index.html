@@ -557,70 +557,6 @@
             border: 1px solid #fca5a5;
         }
 
-        .admin-box {
-            background: #ffffff;
-            border-radius: 18px;
-            padding: 18px 20px;
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
-        }
-
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .admin-btn {
-            background: var(--primary);
-            color: #ffe89e;
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            padding: 7px 15px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .pin-area {
-            margin-top: 12px;
-            display: none;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .pin-area input {
-            padding: 8px 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            width: 160px;
-        }
-
-        .orders-table-wrap {
-            margin-top: 14px;
-            overflow-x: auto;
-            display: none;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-
-        th, td {
-            border: 1px solid var(--border);
-            padding: 8px 10px;
-            text-align: left;
-        }
-
-        th {
-            background: var(--primary);
-            color: #ffe89e;
-        }
-
         .contact-card {
             background: linear-gradient(135deg, #ffffff, #fbf8f1);
             border-radius: 18px;
@@ -836,36 +772,6 @@
             </div>
         </div>
 
-        <div class="admin-box">
-            <div class="admin-header">
-                <strong>অর্ডার লিস্ট (শুধুমাত্র অ্যাডমিনের জন্য)</strong>
-                <button type="button" class="admin-btn" onclick="togglePinBox()">অর্ডার দেখুন</button>
-            </div>
-
-            <div class="pin-area" id="pinArea">
-                <input type="password" id="adminPin" placeholder="গোপন পিন লিখুন">
-                <button type="button" class="admin-btn" onclick="loadOrders()">লগইন</button>
-            </div>
-
-            <div class="orders-table-wrap" id="ordersWrap">
-                <table id="ordersTable">
-                    <thead>
-                        <tr>
-                            <th>অর্ডার আইডি</th>
-                            <th>নাম</th>
-                            <th>ফোন</th>
-                            <th>ঠিকানা</th>
-                            <th>সেট ও সাইজ</th>
-                            <th>পরিমাণ</th>
-                            <th>ডেলিভারি</th>
-                            <th>মোট</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ordersBody"></tbody>
-                </table>
-            </div>
-        </div>
-
         <div class="contact-card" id="contact-us">
             <h3 class="section-title">Contact Us — আমাদের সাথে যোগাযোগ</h3>
             <p class="contact-desc">অর্ডার, সাইজ বা যেকোনো প্রয়োজনে সরাসরি আমাদের সাথে যোগাযোগ করতে পারেন।</p>
@@ -892,7 +798,6 @@
 
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0PdNaATvwDt3Cszl7Ik2XQx6ZbNkxADjl5csGNlPEB3TJdcG33u1pWujyuLlsxJ4p/exec";
-        const ADMIN_PIN = "4712";
 
         // এখানে প্রতিটি আলাদা Single Set-এর নাম, দাম ও ছবি নিজের মতো সেট করতে পারবে
         const SINGLE_VARIANTS = [
@@ -1142,49 +1047,9 @@
             });
         });
 
-        function togglePinBox() {
-            const box = document.getElementById("pinArea");
-            box.style.display = box.style.display === "flex" ? "none" : "flex";
-        }
-
-        function loadOrders() {
-            const pin = document.getElementById("adminPin").value.trim();
-            if (!pin) return alert("পিন দিন!");
-            if (pin !== ADMIN_PIN) return alert("ভুল পিন!");
-
-            fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`)
-                .then(res => res.json())
-                .then(data => {
-                    if (data.status !== "ok") {
-                        alert("ভুল পিন!");
-                        return;
-                    }
-                    const tbody = document.getElementById("ordersBody");
-                    tbody.innerHTML = "";
-                    const rows = data.orders.slice(4).reverse();
-                    rows.forEach(r => {
-                        if (!r[2]) return;
-                        const tr = document.createElement("tr");
-                        tr.innerHTML = `
-                            <td>${r[0] || ""}</td>
-                            <td>${r[2] || ""}</td>
-                            <td>${r[3] || ""}</td>
-                            <td>${r[4] || ""}</td>
-                            <td>${r[5] || ""}</td>
-                            <td>${r[6] || ""}</td>
-                            <td>${r[9] || ""}</td>
-                            <td><strong>৳${r[11] || ""}</strong></td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                    document.getElementById("ordersWrap").style.display = "block";
-                })
-                .catch(() => alert("অর্ডার লোড করতে সমস্যা হয়েছে।"));
-        }
-
         renderProducts();
         populateProductSelect("combo-set");
     </script>
 
 </body>
-                        </html>
+                                                    </html>
