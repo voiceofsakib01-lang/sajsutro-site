@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sajsutro - প্রিমিয়াম কাশ্মীরি চুড়ি</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2301613107030999');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2301613107030888&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
     <style>
         :root {
             --primary: #142850;
@@ -627,7 +646,7 @@
         <div class="hero-banner">
             <span class="hero-badge">প্রিমিয়াম কালেকশন • ক্যাশ অন ডেলিভারি</span>
             <h1>অরিজিনাল কাশ্মীরি চুড়ি কালেকশন</h1>
-            <p>Single Set স্লাইড করে আলাদা আলাদা সিঙ্গেল চুড়ি দেখুন অথবা সম্পূর্ণ <strong>Combo Set</strong> বেছে নিন—অগ্রিম পেমেন্ট ছাড়াই সহজ অর্ডার।</p>
+            <p>Single Set স্লাইড করে আলাদা আলাদা সিঙ্গেল চুড়ি দেখুন অথবা সম্পূর্ণ <strong>Combo Set</strong> বেছে নিন—অগ্রিম পেমেন্ট ছাড়াই সহজ অর্ডার।</p>
             <a href="#catalog-section" class="cta-btn">কালেকশন দেখুন</a>
         </div>
 
@@ -643,7 +662,7 @@
             <div class="products-grid" id="productsGrid"></div>
 
             <div class="size-note">
-                <strong>চুড়ির সাইজ গাইড:</strong> বেশিরভাগ হাতের জন্য <strong>২.৬</strong> মানানসই; একটু সরু হাতে <strong>২.৪</strong> এবং একটু বড় হাতে <strong>২.৮</strong> নিতে পারেন।
+                <strong>চুড়ির সাইজ গাইড:</strong> বেশিরভাগ হাতের জন্য <strong>২.৬</strong> মানানসই; একটু সরু হাতে <strong>২.৪</strong> এবং একটু বড় হাতে <strong>২.৮</strong> নিতে পারেন।
             </div>
         </div>
 
@@ -693,7 +712,7 @@
 
                 <div class="form-group">
                     <label for="customerPhone">মোবাইল নম্বর *</label>
-                    <input type="tel" id="customerPhone" class="form-control" placeholder="01XXXXXXXXX" required>
+                    <input type="tel" id="customerPhone" class="form-control" placeholder="01XXXXXXXXX" required maxlength="11" pattern="^01[3-9]\d{8}$">
                 </div>
 
                 <div class="form-group">
@@ -797,7 +816,20 @@
     </footer>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0PdNaATvwDt3Cszl7Ik2XQx6ZbNkxADjl5csGNlPEB3TJdcG33u1pWujyuLlsxJ4p/exec";
+        // =====================================
+        // API CONFIGURATION
+        // =====================================
+        const API_BASE = "https://sajsutro.onrender.com";
+        const ORDER_API = `${API_BASE}/api/orders`;
+        const DELETE_LEAD_API = `${API_BASE}/api/delete-lead`;
+        const PURCHASE_API = `${API_BASE}/track-purchase`;
+
+        // =====================================
+        // SHARED VARIABLES
+        // =====================================
+        let leadSaveTimer = null;
+        let leadSaveQueue = Promise.resolve();
+        let isSubmitting = false;
 
         // এখানে প্রতিটি আলাদা Single Set-এর নাম, দাম ও ছবি নিজের মতো সেট করতে পারবে
         const SINGLE_VARIANTS = [
@@ -806,23 +838,23 @@
                 name: "কাশ্মীরি চুড়ি — মিক্স কালার (Single Set #1)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011194.jpg",
-                desc: "রঙিন স্টোন ও গোল্ডেন কাজের আকর্ষণীয় সিঙ্গেল সেট।"
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
+                desc: "রঙিন স্টোন ও গোল্ডেন কাজের আকর্ষণীয় সিঙ্গেল সেট।"
             },
             {
                 id: "single-2",
                 name: "কাশ্মীরি চুড়ি — ক্রিমসন রেড (Single Set #2)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011193.jpg",
-                desc: "লাল ও সোনালী আভায় জমকালো সিঙ্গেল চুড়ির সেট।"
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
+                desc: "লাল ও সোনালী আভায় জমকালো সিঙ্গেল চুড়ির সেট।"
             },
             {
                 id: "single-3",
                 name: "কাশ্মীরি চুড়ি — ফেস্টিভ মাল্টি (Single Set #3)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011192.jpg",
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
                 desc: "উৎসবের পোশাকের সাথে সহজেই মানানসই মাল্টি-শেড সিঙ্গেল সেট।"
             },
             {
@@ -830,7 +862,7 @@
                 name: "কাশ্মীরি চুড়ি — এমারেল্ড গ্রিন (Single Set #4)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011191.jpg",
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
                 desc: "সবুজ ও সোনালী কাজের স্নিগ্ধ ও অভিজাত সিঙ্গেল সেট।"
             },
             {
@@ -838,24 +870,24 @@
                 name: "কাশ্মীরি চুড়ি — রয়্যাল ব্লু (Single Set #5)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011190.jpg",
-                desc: "রয়্যাল ব্লু ও গোল্ডেন ফিনিশিংয়ের প্রিমিয়াম সিঙ্গেল সেট।"
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
+                desc: "রয়্যাল ব্লু ও গোল্ডেন ফিনিশিংয়ের প্রিমিয়াম সিঙ্গেল সেট।"
             },
             {
                 id: "single-6",
                 name: "কাশ্মীরি চুড়ি — ম্যাজেন্টা রোজ (Single Set #6)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011189.jpg",
-                desc: "শাড়ি বা কামিজের সাথে মানানসই রোজ-ম্যাজেন্টা সিঙ্গেল সেট।"
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
+                desc: "শাড়ি বা কামিজের সাথে মানানসই রোজ-ম্যাজেন্টা সিঙ্গেল সেট।"
             },
             {
                 id: "single-7",
                 name: "কাশ্মীরি চুড়ি — গোল্ডেন মিক্স (Single Set #7)",
                 badge: "Single Set",
                 price: 550,
-                image: "1000011188.jpg",
-                desc: "হালকা ও আরামদায়ক সিঙ্গেল সেট, নিয়মিত ব্যবহারের উপযোগী।"
+                image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
+                desc: "হালকা ও আরামদায়ক সিঙ্গেল সেট, নিয়মিত ব্যবহারের উপযোগী।"
             }
         ];
 
@@ -865,8 +897,8 @@
             category: "Combo Set",
             badge: "Combo Set",
             price: 999,
-            image: "churi.jpg",
-            desc: "বিয়ে, উৎসব বা বিশেষ অনুষ্ঠানের জমকালো সাজের জন্য সম্পূর্ণ প্রিমিয়াম কম্বো সেট।"
+            image: "https://res.cloudinary.com/x6ag46za/image/upload/v1796463438/d6a53b27-b7cf-4472-b956-5801bf620942_bpnnjt.jpg",
+            desc: "বিয়ে, উৎসব বা বিশেষ অনুষ্ঠানের জমকালো সাজের জন্য সম্পূর্ণ প্রিমিয়াম কম্বো সেট।"
         };
 
         let singleSlideIndex = 0;
@@ -904,7 +936,7 @@
                             <div class="product-thumb-wrap">
                                 <span class="product-tag">${currentSingle.badge}</span>
                                 <span class="slide-counter">${singleSlideIndex + 1} / ${SINGLE_VARIANTS.length}</span>
-                                <img src="${currentSingle.image}" alt="${currentSingle.name}" onerror="this.src='churi.jpg'">
+                                <img src="${currentSingle.image}" alt="${currentSingle.name}">
                                 <button type="button" class="slider-btn prev" onclick="slideSingle(-1)" aria-label="আগের সিঙ্গেল">‹</button>
                                 <button type="button" class="slider-btn next" onclick="slideSingle(1)" aria-label="পরের সিঙ্গেল">›</button>
                                 <div class="slider-dots">${dotsHtml}</div>
@@ -929,7 +961,7 @@
                         <div>
                             <div class="product-thumb-wrap">
                                 <span class="product-tag">${COMBO_PRODUCT.badge}</span>
-                                <img src="${COMBO_PRODUCT.image}" alt="${COMBO_PRODUCT.name}" onerror="this.src='churi.jpg'">
+                                <img src="${COMBO_PRODUCT.image}" alt="${COMBO_PRODUCT.name}">
                             </div>
                             <div class="product-body">
                                 <span class="product-cat">সম্পূর্ণ প্রিমিয়াম কম্বো</span>
@@ -1000,36 +1032,60 @@
 
         document.getElementById("checkoutForm").addEventListener("submit", function(e) {
             e.preventDefault();
+            if (isSubmitting) return;
 
             const btn = document.getElementById("submitBtn");
             const statusMsg = document.getElementById("statusMsg");
+            const phone = document.getElementById("customerPhone").value.trim();
+
+            if (!/^01[3-9]\d{8}$/.test(phone)) {
+                statusMsg.className = "status-msg status-error";
+                statusMsg.innerText = "সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)।";
+                statusMsg.style.display = "block";
+                return;
+            }
+
             const items = getAllSelectableItems();
             const prodId = document.getElementById("productSelect").value;
             const product = items.find(p => p.id === prodId) || COMBO_PRODUCT;
             const qty = parseInt(document.getElementById("quantity").value, 10);
             const deliveryCharge = parseInt(document.querySelector('input[name="delivery"]:checked').value, 10);
             const selectedSize = document.getElementById("bangleSize").value;
+            const totalAmount = (product.price * qty) + deliveryCharge;
 
             const payload = {
                 name: document.getElementById("customerName").value.trim(),
-                phone: document.getElementById("customerPhone").value.trim(),
+                phone,
                 address: document.getElementById("customerAddress").value.trim(),
-                size: `${product.name} - ${selectedSize}`,
-                quantityNum: qty,
-                deliveryZone: deliveryCharge === 80 ? "Inside Dhaka" : "Outside Dhaka"
+                productName: product.name,
+                size: selectedSize,
+                quantity: qty,
+                deliveryCharge,
+                deliveryZone: deliveryCharge === 80 ? "Inside Dhaka" : "Outside Dhaka",
+                total: totalAmount
             };
 
+            isSubmitting = true;
             btn.disabled = true;
             btn.innerText = "অর্ডার সাবমিট হচ্ছে...";
             statusMsg.style.display = "none";
 
-            fetch(SCRIPT_URL, {
+            fetch(ORDER_API, {
                 method: "POST",
-                mode: "no-cors",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             })
-            .then(() => {
+            .then(async res => {
+                if (!res.ok) throw new Error("Order failed");
+                if (typeof fbq === "function") {
+                    fbq("track", "Purchase", { value: totalAmount, currency: "BDT" });
+                }
+                fetch(PURCHASE_API, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone, value: totalAmount, currency: "BDT" })
+                }).catch(() => {});
+
                 statusMsg.className = "status-msg status-success";
                 statusMsg.innerText = "ধন্যবাদ! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।";
                 statusMsg.style.display = "block";
@@ -1042,6 +1098,7 @@
                 statusMsg.style.display = "block";
             })
             .finally(() => {
+                isSubmitting = false;
                 btn.disabled = false;
                 btn.innerText = "অর্ডার কনফার্ম করুন";
             });
@@ -1052,4 +1109,4 @@
     </script>
 
 </body>
-                                                    </html>
+</html>
